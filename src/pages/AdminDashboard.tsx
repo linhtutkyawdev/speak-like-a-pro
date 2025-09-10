@@ -33,8 +33,8 @@ const categories = [
   {
     id: "academic",
     name: "Academic",
-    icon: BookOpen,
     color: "from-green-500 to-teal-500",
+    icon: BookOpen,
   },
   {
     id: "travel",
@@ -154,10 +154,12 @@ const AdminDashboard = () => {
     title: string;
     sentences: { text: string; wordCount: number }[];
     phrases: string[];
+    images: (string | null)[]; // Added images property
   }>({
     title: "",
     sentences: [],
     phrases: [],
+    images: [], // Added images property
   });
   const [editingLesson, setEditingLesson] = useState<any>(null);
 
@@ -259,6 +261,7 @@ const AdminDashboard = () => {
       title: "",
       sentences: [],
       phrases: [],
+      images: [], // Added images property
     });
   };
 
@@ -280,6 +283,7 @@ const AdminDashboard = () => {
         createdAt,
         updatedAt,
         lessonCount,
+        totalCourseContent, // Exclude totalCourseContent
         ...courseUpdates
       } = editingCourse;
 

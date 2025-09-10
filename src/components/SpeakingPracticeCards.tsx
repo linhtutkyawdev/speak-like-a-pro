@@ -59,12 +59,23 @@ const SpeakingPracticeCards: React.FC<SpeakingPracticeCardsProps> = ({
                     className="w-full h-auto max-h-60 object-contain rounded-lg mb-4 mx-auto"
                   />
                 )}
-                <p
+                {/* <p
                   className="text-xl text-gray-800 leading-relaxed mb-4 flex flex-wrap justify-center"
                   style={{ overflowWrap: "break-word", wordWrap: "break-word" }}
                 >
                   {compareTranscriptToPhrase(currentContent, transcript)}
-                </p>
+                </p> */}
+                {!imageUrl && (
+                  <p
+                    className="text-xl text-gray-800 leading-relaxed mb-4 flex flex-wrap justify-center"
+                    style={{
+                      overflowWrap: "break-word",
+                      wordWrap: "break-word",
+                    }}
+                  >
+                    {compareTranscriptToPhrase(currentContent, transcript)}
+                  </p>
+                )}
 
                 {/* Display transcript in real-time while listening, or after listening stops */}
                 {transcript && (

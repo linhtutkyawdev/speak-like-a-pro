@@ -78,7 +78,7 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
         });
       } else {
         setNewLesson((prev) => {
-          const newImages = [...prev.images];
+          const newImages = [...(prev.images || [])];
           newImages[index] = storageId;
           return { ...prev, images: newImages };
         });
