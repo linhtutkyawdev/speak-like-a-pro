@@ -6,7 +6,7 @@ const schema = defineSchema({
   ...authTables,
   users: defineTable({
     clerkUserId: v.string(),
-    role: v.string(), // e.g., "admin", "instructor", "student"
+    role: v.union(v.literal("admin"), v.literal("student")), // e.g., "admin", "student"
     totalPoints: v.number(), // New field for accumulated points
   }).index("by_clerk_user_id", ["clerkUserId"]),
   courses: defineTable({

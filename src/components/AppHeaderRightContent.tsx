@@ -43,7 +43,7 @@ const AppHeaderRightContent: React.FC<{ hideUserButton?: boolean }> = ({
 
   return (
     <>
-      {(userRole === "admin" || userRole === "instructor") && (
+      {userRole === "admin" && (
         <Button variant="ghost" onClick={() => navigate("/admin")}>
           <Settings className="w-4 h-4 mr-2" />
           Admin Dashboard

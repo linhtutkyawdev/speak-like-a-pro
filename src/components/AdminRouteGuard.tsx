@@ -23,7 +23,6 @@ const AdminRouteGuard = () => {
   }
 
   const isAdmin = userProfile?.role === "admin";
-  const isInstructor = userProfile?.role === "instructor";
   const isStudent = userProfile?.role === "student";
 
   if (location.pathname === "/admin/users") {
@@ -33,7 +32,7 @@ const AdminRouteGuard = () => {
       return <Navigate to="/not-found" replace />;
     }
   } else if (location.pathname === "/admin") {
-    if (isAdmin || isInstructor) {
+    if (isAdmin) {
       return <Outlet />;
     } else {
       return <Navigate to="/not-found" replace />;
@@ -41,9 +40,9 @@ const AdminRouteGuard = () => {
   }
 
   // Fallback for any other /admin sub-routes not explicitly handled,
-  // assuming they should follow the /admin rule (admin or instructor)
+  // assuming they should follow the /admin rule (admin)
   if (location.pathname.startsWith("/admin/")) {
-    if (isAdmin || isInstructor) {
+    if (isAdmin) {
       return <Outlet />;
     } else {
       return <Navigate to="/not-found" replace />;

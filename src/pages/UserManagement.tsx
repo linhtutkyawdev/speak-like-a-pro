@@ -166,46 +166,49 @@ const UserManagement = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {combinedUsers.map((user) => (
-                  <TableRow key={user.clerkId}>
-                    <TableCell className="py-3 px-4">
-                      <Avatar>
-                        <AvatarImage src={user.profileImageUrl} />
-                      </Avatar>
-                    </TableCell>
-                    <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
-                      {user.firstName} {user.lastName}
-                    </TableCell>
-                    <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
-                      {user.email}
-                    </TableCell>
-                    <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
-                      <Select
-                        value={user.role}
-                        onValueChange={(newRole) =>
-                          handleUserRoleChange(user.clerkId, newRole)
-                        }
-                      >
-                        <SelectTrigger className="w-[180px] bg-white border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500">
-                          <SelectValue placeholder="Select Role" />
-                        </SelectTrigger>
-                        <SelectContent className="bg-white border border-gray-200 rounded-md shadow-lg">
-                          <SelectItem value="admin">Admin</SelectItem>
-                          <SelectItem value="instructor">Instructor</SelectItem>
-                          <SelectItem value="student">Student</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </TableCell>
-                    <TableCell className="py-3 px-4">
-                      <button
-                        onClick={() => handleDeleteUser(user.clerkId)}
-                        className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
-                      >
-                        Delete
-                      </button>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {combinedUsers.map(
+                  (user) =>
+                    user.email &&
+                    user.email != "N/A" && (
+                      <TableRow key={user.clerkId}>
+                        <TableCell className="py-3 px-4">
+                          <Avatar>
+                            <AvatarImage src={user.profileImageUrl} />
+                          </Avatar>
+                        </TableCell>
+                        <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
+                          {user.firstName} {user.lastName}
+                        </TableCell>
+                        <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
+                          {user.email}
+                        </TableCell>
+                        <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
+                          <Select
+                            value={user.role}
+                            onValueChange={(newRole) =>
+                              handleUserRoleChange(user.clerkId, newRole)
+                            }
+                          >
+                            <SelectTrigger className="w-[180px] bg-white border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500">
+                              <SelectValue placeholder="Select Role" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border border-gray-200 rounded-md shadow-lg">
+                              <SelectItem value="admin">Admin</SelectItem>
+                              <SelectItem value="student">Student</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </TableCell>
+                        <TableCell className="py-3 px-4">
+                          <button
+                            onClick={() => handleDeleteUser(user.clerkId)}
+                            className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
+                          >
+                            Delete
+                          </button>
+                        </TableCell>
+                      </TableRow>
+                    )
+                )}
               </TableBody>
             </Table>
           </CardContent>

@@ -24,10 +24,8 @@ export const createCourse = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can create courses."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can create courses.");
     }
 
     const newCourseId = await ctx.db.insert("courses", {
@@ -242,10 +240,8 @@ export const updateCourse = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can update courses."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can update courses.");
     }
 
     const { courseId, imageUrl, ...rest } = args;
@@ -269,10 +265,8 @@ export const deleteCourse = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can delete courses."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can delete courses.");
     }
 
     await ctx.db.delete(args.courseId);

@@ -19,10 +19,8 @@ export const createLesson = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can create lessons."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can create lessons.");
     }
 
     // Calculate wordCount for each sentence, excluding punctuation
@@ -103,10 +101,8 @@ export const updateLesson = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can update lessons."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can update lessons.");
     }
 
     const { lessonId, sentences, ...rest } = args;
@@ -140,10 +136,8 @@ export const deleteLesson = mutation({
       clerkUserId: identity.subject,
     });
 
-    if (userRole !== "admin" && userRole !== "instructor") {
-      throw new Error(
-        "Unauthorized: Only admins and instructors can delete lessons."
-      );
+    if (userRole !== "admin") {
+      throw new Error("Unauthorized: Only admins can delete lessons.");
     }
 
     await ctx.db.delete(args.lessonId);
