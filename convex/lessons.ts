@@ -8,6 +8,7 @@ export const createLesson = mutation({
     title: v.string(),
     sentences: v.array(v.object({ text: v.string(), wordCount: v.number() })),
     phrases: v.array(v.string()),
+    images: v.optional(v.array(v.union(v.string(), v.null()))),
   },
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
@@ -39,6 +40,7 @@ export const createLesson = mutation({
       title: args.title,
       sentences: sentencesWithWordCount,
       phrases: args.phrases,
+      images: args.images,
       createdAt: Date.now(),
       updatedAt: Date.now(),
     });
@@ -63,9 +65,26 @@ export const getLessonsByCourseId = query({
 export const getLesson = query({
   args: { lessonId: v.id("lessons") },
   handler: async (ctx, args) => {
-    // This query should be public, so no authentication check here.
-    // Authentication for progress updates will be handled in mutations.
-    return await ctx.db.get(args.lessonId);
+    const lesson = await ctx.db.get(args.lessonId);
+
+    if (!lesson) {
+      return null;
+    }
+
+    // If there are image IDs, convert them to URLs
+    if (lesson.images && lesson.images.length > 0) {
+      const imageUrls = await Promise.all(
+        lesson.images.map(async (imageId) => {
+          if (imageId) {
+            return await ctx.storage.getUrl(imageId as any); // Cast to any because imageId is string | null
+          }
+          return null;
+        })
+      );
+      return { ...lesson, images: imageUrls };
+    }
+
+    return lesson;
   },
 });
 
@@ -90,6 +109,7 @@ export const updateLesson = mutation({
       v.array(v.object({ text: v.string(), wordCount: v.number() }))
     ),
     phrases: v.optional(v.array(v.string())),
+    images: v.optional(v.array(v.union(v.string(), v.null()))),
   },
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();

@@ -6,6 +6,7 @@ import { compareTranscriptToPhrase } from "@/lib/speechUtils";
 interface SpeakingPracticeCardsProps {
   practiceMode: "phrases" | "sentences";
   currentContent: string;
+  imageUrl: string | null;
   transcript: string;
   listening: boolean;
   showCongratulations: boolean;
@@ -23,6 +24,7 @@ interface SpeakingPracticeCardsProps {
 const SpeakingPracticeCards: React.FC<SpeakingPracticeCardsProps> = ({
   practiceMode,
   currentContent,
+  imageUrl,
   transcript,
   listening,
   showCongratulations,
@@ -50,6 +52,13 @@ const SpeakingPracticeCards: React.FC<SpeakingPracticeCardsProps> = ({
             </CardHeader>
             <CardContent>
               <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-6 mb-6">
+                {imageUrl && (
+                  <img
+                    src={imageUrl}
+                    alt={currentContent}
+                    className="w-full h-auto max-h-60 object-contain rounded-lg mb-4 mx-auto"
+                  />
+                )}
                 <p
                   className="text-xl text-gray-800 leading-relaxed mb-4 flex flex-wrap justify-center"
                   style={{ overflowWrap: "break-word", wordWrap: "break-word" }}

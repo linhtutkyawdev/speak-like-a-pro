@@ -1,4 +1,5 @@
 import React from "react";
+import { useUploadFile } from "@/hooks/use-upload-file";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,7 @@ interface LessonManagementProps {
     title: string;
     sentences: { text: string; wordCount: number }[];
     phrases: string[];
+    images: (string | null)[];
   };
   editingLesson: any;
   setNewLesson: React.Dispatch<
@@ -28,6 +30,7 @@ interface LessonManagementProps {
       title: string;
       sentences: { text: string; wordCount: number }[];
       phrases: string[];
+      images: (string | null)[];
     }>
   >;
   setEditingLesson: React.Dispatch<React.SetStateAction<any>>;
@@ -36,12 +39,14 @@ interface LessonManagementProps {
     title: string;
     sentences: { text: string; wordCount: number }[];
     phrases: string[];
+    images: (string | null)[];
   }) => Promise<Id<"lessons">>;
   updateLesson: (args: {
     lessonId: Id<"lessons">;
     title?: string;
     sentences?: { text: string; wordCount: number }[];
     phrases?: string[];
+    images?: (string | null)[];
   }) => Promise<void>;
   deleteLesson: (args: { lessonId: Id<"lessons"> }) => Promise<void>;
 }
@@ -57,6 +62,32 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
   updateLesson,
   deleteLesson,
 }) => {
+  const { uploadFile, uploading } = useUploadFile();
+  const handleImageUpload = async (
+    file: File,
+    index: number,
+    isEditing: boolean
+  ) => {
+    try {
+      const storageId = await uploadFile(file);
+      if (isEditing) {
+        setEditingLesson((prev: any) => {
+          const newImages = [...(prev.images || [])];
+          newImages[index] = storageId;
+          return { ...prev, images: newImages };
+        });
+      } else {
+        setNewLesson((prev) => {
+          const newImages = [...prev.images];
+          newImages[index] = storageId;
+          return { ...prev, images: newImages };
+        });
+      }
+    } catch (error) {
+      alert("Failed to upload image: " + error.message);
+    }
+  };
+
   const handleCreateLesson = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingCourse) {
@@ -77,9 +108,10 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
         title: newLesson.title,
         sentences: sentencesForConvex,
         phrases: phrasesArray,
+        images: newLesson.images,
       });
       alert("Lesson created successfully!");
-      setNewLesson({ title: "", sentences: [], phrases: [] }); // Keep this as string[] for the UI input
+      setNewLesson({ title: "", sentences: [], phrases: [], images: [] }); // Keep this as string[] for the UI input
     } catch (error) {
       alert("Failed to create lesson: " + error.message);
     }
@@ -102,6 +134,7 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
         title: editingLesson.title,
         sentences: sentencesForConvex,
         phrases: phrasesArray,
+        images: editingLesson.images,
       });
       alert("Lesson updated successfully!");
       setEditingLesson(null);
@@ -153,7 +186,12 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
                   <Button
                     onClick={() => {
                       setEditingLesson({ ...lesson });
-                      setNewLesson({ title: "", sentences: [], phrases: [] });
+                      setNewLesson({
+                        title: "",
+                        sentences: [],
+                        phrases: [],
+                        images: [],
+                      });
                     }}
                     className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md shadow-sm mr-2 transition-colors duration-200"
                   >
@@ -228,19 +266,42 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
                 const sentencesArray = e.target.value
                   .split("\n")
                   .map((s) => ({ text: s, wordCount: 0 })); // wordCount will be recalculated by Convex
-                editingLesson
-                  ? setEditingLesson((prev) => ({
-                      ...prev,
-                      sentences: sentencesArray,
-                    }))
-                  : setNewLesson((prev) => ({
-                      ...prev,
-                      sentences: sentencesArray,
-                    }));
+                if (editingLesson) {
+                  setEditingLesson((prev: any) => ({
+                    ...prev,
+                    sentences: sentencesArray,
+                  }));
+                } else {
+                  setNewLesson((prev) => ({
+                    ...prev,
+                    sentences: sentencesArray,
+                  }));
+                }
               }}
               className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500"
             />
           </div>
+          {(editingLesson ? editingLesson.sentences : newLesson.sentences).map(
+            (sentence: any, index: number) => (
+              <div key={index} className="flex items-center space-x-2">
+                <Input
+                  type="file"
+                  onChange={(e) => {
+                    if (e.target.files) {
+                      handleImageUpload(
+                        e.target.files[0],
+                        (editingLesson
+                          ? editingLesson.phrases.length
+                          : newLesson.phrases.length) + index,
+                        !!editingLesson
+                      );
+                    }
+                  }}
+                  className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500"
+                />
+              </div>
+            )
+          )}
           <div>
             <Label htmlFor="phrases" className="text-gray-700 font-medium">
               Phrases (one per line)
@@ -255,19 +316,40 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
               }
               onChange={(e) => {
                 const phrasesArray = e.target.value.split("\n");
-                editingLesson
-                  ? setEditingLesson((prev) => ({
-                      ...prev,
-                      phrases: phrasesArray,
-                    }))
-                  : setNewLesson((prev) => ({
-                      ...prev,
-                      phrases: phrasesArray,
-                    }));
+                if (editingLesson) {
+                  setEditingLesson((prev: any) => ({
+                    ...prev,
+                    phrases: phrasesArray,
+                  }));
+                } else {
+                  setNewLesson((prev) => ({
+                    ...prev,
+                    phrases: phrasesArray,
+                  }));
+                }
               }}
               className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500"
             />
           </div>
+          {(editingLesson ? editingLesson.phrases : newLesson.phrases).map(
+            (phrase: any, index: number) => (
+              <div key={index} className="flex items-center space-x-2">
+                <Input
+                  type="file"
+                  onChange={(e) => {
+                    if (e.target.files) {
+                      handleImageUpload(
+                        e.target.files[0],
+                        index,
+                        !!editingLesson
+                      );
+                    }
+                  }}
+                  className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring-green-500"
+                />
+              </div>
+            )
+          )}
           <Button
             type="submit"
             className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-md shadow-md transition-all duration-300 ease-in-out transform hover:scale-105"
@@ -279,7 +361,12 @@ const LessonManagement: React.FC<LessonManagementProps> = ({
               type="button"
               onClick={() => {
                 setEditingLesson(null);
-                setNewLesson({ title: "", sentences: [], phrases: [] });
+                setNewLesson({
+                  title: "",
+                  sentences: [],
+                  phrases: [],
+                  images: [],
+                });
               }}
               className="ml-2 bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-3 rounded-md shadow-md transition-all duration-300 ease-in-out transform hover:scale-105"
             >

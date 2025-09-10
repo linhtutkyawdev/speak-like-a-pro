@@ -140,6 +140,12 @@ const SpeakingPractice = () => {
       ? lesson?.phrases || []
       : lesson?.sentences.map((s) => s.text) || [];
   const currentContent = contentToPractice[currentContentIndex] || "";
+  const imageUrl =
+    lesson?.images?.[
+      practiceMode === "phrases"
+        ? currentContentIndex
+        : (lesson?.phrases?.length || 0) + currentContentIndex
+    ] || null;
   const currentContentWordCount = (() => {
     const text = currentContent
       .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "")
@@ -632,6 +638,7 @@ const SpeakingPractice = () => {
           <SpeakingPracticeCards
             practiceMode={practiceMode}
             currentContent={currentContent}
+            imageUrl={imageUrl}
             transcript={transcript}
             listening={listening}
             showCongratulations={showCongratulations}

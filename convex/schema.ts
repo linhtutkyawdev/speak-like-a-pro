@@ -32,6 +32,7 @@ const schema = defineSchema({
     title: v.string(), // Add a title for the lesson
     sentences: v.array(v.object({ text: v.string(), wordCount: v.number() })), // Store sentence text and its word count
     phrases: v.array(v.string()), // Assuming phrases remain as strings for now
+    images: v.optional(v.array(v.union(v.string(), v.null()))),
     createdAt: v.number(),
     updatedAt: v.number(),
   })
