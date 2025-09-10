@@ -137,7 +137,7 @@ const UserManagement = () => {
         <Card className="shadow-xl border border-green-100 transition-all duration-300 hover:shadow-2xl">
           <CardHeader className="bg-green-50 border-b border-green-100 flex flex-row justify-between items-center">
             <CardTitle className="text-2xl font-bold text-green-800 flex w-full justify-between">
-              User Roles
+              Students
               <Input
                 type="text"
                 placeholder="Search by name or email..."
@@ -160,12 +160,12 @@ const UserManagement = () => {
                   <TableHead className="py-3 px-4 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
                     Email
                   </TableHead>
-                  <TableHead className="py-3 px-4 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                  {/* <TableHead className="py-3 px-4 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
                     Role
-                  </TableHead>
-                  <TableHead className="py-3 px-4 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
+                  </TableHead> */}
+                  {/* <TableHead className="py-3 px-4 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">
                     Actions
-                  </TableHead>
+                  </TableHead> */}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -185,7 +185,7 @@ const UserManagement = () => {
                         <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
                           {user.email}
                         </TableCell>
-                        <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
+                        {/* <TableCell className="py-3 px-4 whitespace-nowrap text-sm text-gray-500">
                           <Select
                             value={user.role}
                             onValueChange={(newRole) =>
@@ -200,15 +200,15 @@ const UserManagement = () => {
                               <SelectItem value="student">Student</SelectItem>
                             </SelectContent>
                           </Select>
-                        </TableCell>
-                        <TableCell className="py-3 px-4">
+                        </TableCell> */}
+                        {/* <TableCell className="py-3 px-4">
                           <button
                             onClick={() => handleDeleteUser(user.clerkId)}
                             className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
                           >
                             Delete
                           </button>
-                        </TableCell>
+                        </TableCell> */}
                       </TableRow>
                     )
                 )}
