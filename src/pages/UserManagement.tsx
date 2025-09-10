@@ -65,7 +65,10 @@ const UserManagement = () => {
 
   const handleUserRoleChange = async (clerkUserId: string, newRole: string) => {
     try {
-      await updateUserRole({ clerkUserId, newRole });
+      await updateUserRole({
+        clerkUserId,
+        newRole: newRole as "admin" | "student",
+      });
       toast.success("User role updated successfully!");
     } catch (error: any) {
       toast.error("Failed to update user role: " + error.message);

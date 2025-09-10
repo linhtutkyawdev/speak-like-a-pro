@@ -4,7 +4,7 @@ import { v } from "convex/values";
 export const createUser = mutation({
   args: {
     clerkUserId: v.string(),
-    role: v.string(),
+    role: v.union(v.literal("admin"), v.literal("student")),
   },
   handler: async (ctx, args) => {
     const newUser = await ctx.db.insert("users", {
@@ -51,7 +51,7 @@ export const getClerkUserById = query({
 export const updateUserRole = mutation({
   args: {
     clerkUserId: v.string(),
-    newRole: v.string(),
+    newRole: v.union(v.literal("admin"), v.literal("student")),
   },
   handler: async (ctx, args) => {
     const user = await ctx.db
