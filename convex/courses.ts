@@ -1,6 +1,7 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { api } from "./_generated/api"; // Import the api object
+import { Id } from "./_generated/dataModel";
 
 export const createCourse = mutation({
   args: {
@@ -122,7 +123,7 @@ export const getCourses = query({
           ...course,
           imageUrl:
             course.imageUrl && course.imageUrl !== ""
-              ? await ctx.storage.getUrl(course.imageUrl)
+              ? await ctx.storage.getUrl(course.imageUrl as Id<"_storage">)
               : null,
           lessonCount: lessons.length,
           totalCourseContent: lessons.reduce(
@@ -146,7 +147,7 @@ export const listAllCourses = query({
         ...course,
         imageUrl:
           course.imageUrl && course.imageUrl !== ""
-            ? await ctx.storage.getUrl(course.imageUrl)
+            ? await ctx.storage.getUrl(course.imageUrl as Id<"_storage">)
             : null,
       }))
     );
@@ -164,7 +165,7 @@ export const getCourse = query({
       ...course,
       imageUrl:
         course.imageUrl && course.imageUrl !== ""
-          ? await ctx.storage.getUrl(course.imageUrl)
+          ? await ctx.storage.getUrl(course.imageUrl as Id<"_storage">)
           : null,
     };
   },
