@@ -61,9 +61,9 @@ const CourseCard: React.FC<CourseCardProps> = ({
           </div>
         )}
         <div
-          className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${
-            course.imageUrl ? "" : "from-green-500 to-emerald-500"
-          }`}
+          className={
+            "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-500 to-emerald-500"
+          }
         ></div>
 
         <CardContent className="p-6 flex flex-col h-full">
