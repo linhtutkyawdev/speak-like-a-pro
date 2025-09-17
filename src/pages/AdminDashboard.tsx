@@ -280,6 +280,8 @@ const AdminDashboard = () => {
           throw new Error("Failed to upload image.");
         }
         finalImageUrl = storageId;
+      } else if (editingCourse.imageUrl === null) {
+        finalImageUrl = null; // Handle image removal
       }
 
       const {
