@@ -171,6 +171,14 @@ export const getCourse = query({
   },
 });
 
+export const getRawCourseById = query({
+  args: { courseId: v.optional(v.id("courses")) },
+  handler: async (ctx, args) => {
+    const course = args.courseId && (await ctx.db.get(args.courseId));
+    return course;
+  },
+});
+
 export const getTotalCourses = query({
   handler: async (ctx) => {
     const courses = await ctx.db.query("courses").collect();

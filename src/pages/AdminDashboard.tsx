@@ -109,6 +109,10 @@ const AdminDashboard = () => {
     api.lessons.getLessonsByCourseId,
     editingCourse?._id ? { courseId: editingCourse._id } : undefined
   );
+  const rawEditingCourse = useQuery(
+    api.courses.getRawCourseById,
+    editingCourse?._id ? { courseId: editingCourse._id } : undefined
+  );
 
   const { uploadFile, uploading } = useUploadFile();
   const [newCourse, setNewCourse] = useState({
@@ -268,7 +272,8 @@ const AdminDashboard = () => {
   const handleUpdateCourse = async (e) => {
     e.preventDefault();
     try {
-      let finalImageUrl = editingCourse.imageUrl;
+      let finalImageUrl = rawEditingCourse?.imageUrl;
+
       if (selectedEditingImageFile) {
         const storageId = await uploadFile(selectedEditingImageFile);
         if (!storageId) {
